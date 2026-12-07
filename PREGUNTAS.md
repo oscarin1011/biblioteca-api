@@ -34,7 +34,7 @@ Es cuando alguien mete código SQL en un dato para alterar una consulta. La evit
 
 ## 9. ¿Qué dificultad fue la más grande y cómo la resolviste?
 
-ESCRIBE AQUÍ: qué falló, qué mensaje o comportamiento viste y cómo lo arreglaste.
+Lo que más me costó fue la lógica de préstamos, porque había que validar los datos, que el libro existiera y que estuviera disponible. Lo resolví revisando cada caso por separado y probándolo en requests.http.
 
 ## 10. Si esta API fuera a producción, ¿qué le faltaría?
 
