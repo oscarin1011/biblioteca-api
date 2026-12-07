@@ -128,6 +128,20 @@ Para crear un préstamo:
 
 Un libro no puede prestarse si no existe o si ya está prestado. Al registrar un préstamo, `disponible` cambia a `0`; al devolverlo, cambia a `1`.
 
+## Ejemplos de respuesta
+
+`POST /api/libros` responde `201`:
+
+```json
+{ "id": 1, "titulo": "Cien años de soledad", "autor": "Gabriel García Márquez", "anio": 1967, "isbn": "9780307474728", "disponible": 1 }
+```
+
+`POST /api/prestamos` responde `201`:
+
+```json
+{ "id": 1, "libro_id": 1, "nombre_usuario": "Oscar", "fecha_prestamo": "2026-12-06 18:00:00", "fecha_devolucion": null }
+```
+
 ## Manejo de errores
 
 La API devuelve respuestas JSON con la propiedad `error`. Entre los códigos utilizados están:
@@ -151,3 +165,7 @@ El archivo incluye casos correctos y errores `400`, `404` y `409`.
 - better-sqlite3
 - dotenv
 - nodemon
+
+## Autor
+
+Oscar de Jesús Rodríguez Calleros
