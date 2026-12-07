@@ -1,0 +1,90 @@
+@baseUrl = http://localhost:3000
+# Ejecuta las solicitudes en orden sobre una base de datos nueva.
+# En una base de datos que ya tenga registros, cambia los IDs/ISBN según corresponda.
+
+### 1. Comprobar que la API funciona
+GET {{baseUrl}}/
+
+### 2. Crear un libro (en una base nueva normalmente será ID 1)
+POST {{baseUrl}}/api/libros
+Content-Type: application/json
+
+{
+  "titulo": "Cien años de soledad",
+  "autor": "Gabriel García Márquez",
+  "anio": 1967,
+  "isbn": "HTTP-001"
+}
+
+### 3. Consultar todos los libros
+GET {{baseUrl}}/api/libros
+
+### 4. Consultar el libro 1
+GET {{baseUrl}}/api/libros/1
+
+### 5. Filtrar libros por autor
+GET {{baseUrl}}/api/libros?autor=García
+
+### 6. Actualizar el libro 1
+PUT {{baseUrl}}/api/libros/1
+Content-Type: application/json
+
+{
+  "titulo": "Cien años de soledad",
+  "autor": "Gabriel García Márquez",
+  "anio": 1967,
+  "isbn": "HTTP-001"
+}
+
+### 7. Crear un préstamo del libro 1 (en una base nueva normalmente será ID 1)
+POST {{baseUrl}}/api/prestamos
+Content-Type: application/json
+
+{
+  "libro_id": 1,
+  "nombre_usuario": "Oscar"
+}
+
+### 8. Consultar todos los préstamos
+GET {{baseUrl}}/api/prestamos
+
+### 9. Comprobar que el libro 1 ya no está disponible
+GET {{baseUrl}}/api/libros/1
+
+### 10. ERROR 409: intentar prestar nuevamente el libro no disponible
+POST {{baseUrl}}/api/prestamos
+Content-Type: application/json
+
+{
+  "libro_id": 1,
+  "nombre_usuario": "Carlos"
+}
+
+### 11. Devolver el préstamo 1
+PUT {{baseUrl}}/api/prestamos/1/devolver
+
+### 12. ERROR 409: intentar devolver nuevamente el préstamo 1
+PUT {{baseUrl}}/api/prestamos/1/devolver
+
+### 13. ERROR 400: crear préstamo sin nombre_usuario
+POST {{baseUrl}}/api/prestamos
+Content-Type: application/json
+
+{
+  "libro_id": 1
+}
+
+### 14. ERROR 404: consultar un libro inexistente
+GET {{baseUrl}}/api/libros/9999
+
+### 15. ERROR 404: solicitar préstamo de un libro inexistente
+POST {{baseUrl}}/api/prestamos
+Content-Type: application/json
+
+{
+  "libro_id": 9999,
+  "nombre_usuario": "Ana"
+}
+
+### 16. Eliminar un libro (solo si no tiene préstamos asociados)
+DELETE {{baseUrl}}/api/libros/9999
